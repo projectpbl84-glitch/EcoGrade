@@ -29,6 +29,7 @@ import type {
   TeacherQuest
 } from '../lib/teacherApi'
 
+import TeacherStore from './TeacherStore'
 import TeacherRecycling from './TeacherRecycling'
 import './TeacherDashboard.css'
 
@@ -42,6 +43,7 @@ const statusNames = {
 
 export default function TeacherDashboard() {
   const { profile } = useAuth()
+  const [storeOpen, setStoreOpen] = useState(false)
   const [recyclingOpen, setRecyclingOpen] = useState(false)
 
   const [quests, setQuests] = useState<TeacherQuest[]>([])
@@ -199,6 +201,8 @@ export default function TeacherDashboard() {
     }
   }
 
+  if (storeOpen) return <TeacherStore onClose={() => setStoreOpen(false)} />
+
   if (recyclingOpen) {
     return <TeacherRecycling onClose={() => {
       setRecyclingOpen(false)
@@ -220,6 +224,8 @@ export default function TeacherDashboard() {
           <p>{profile?.full_name}</p>
         </div>
       </header>
+
+      <button className="teacher-approve" disabled={busy || Boolean(selected)} onClick={() => setStoreOpen(true)}>EcoStore · Заявки на награды</button>
 
       <section className="teacher-heading" aria-label="Разделы кабинета">
         <div>
